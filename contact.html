@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — NourishBridge</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-navbar"></header>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="eyebrow" style="background: rgba(255,255,255,0.18); color: #fff;">Get In Touch</span>
+      <h1>Contact NourishBridge</h1>
+      <p>Questions about onboarding your hotel, hostel, restaurant, or NGO? Reach our food rescue support team anytime.</p>
+    </div>
+  </section>
+
+  <main class="section section-soft">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Left Contact Cards & FAQ -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="card">
+            <h2 class="panel-title" style="margin-bottom: 16px;">Food Rescue Support Desk</h2>
+            <div class="donation-meta" style="gap: 14px; font-size: 0.95rem;">
+              <div class="meta-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span><strong>24/7 Urgent Dispatch:</strong> +1 (800) 555-FOOD</span>
+              </div>
+              <div class="meta-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <span><strong>Email:</strong> rescue@nourishbridge.org</span>
+              </div>
+              <div class="meta-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span><strong>Hub Office:</strong> 450 Greenway Commons, Suite 210</span>
+              </div>
+              <div class="meta-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span><strong>Coordination Hours:</strong> Mon–Sun, 6:00 AM – 11:30 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 14px;">Frequently Asked Questions</h3>
+            <div class="faq-list" id="faq-list">
+              <div class="faq-item open">
+                <button type="button" class="faq-question">
+                  <span>Who can donate food on NourishBridge?</span>
+                  <span>+</span>
+                </button>
+                <div class="faq-answer">
+                  Hotels, restaurants, hostels, catering kitchens, bakeries, grocery stores, and individuals with fresh, unspoiled surplus food can register and post listings.
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-question">
+                  <span>How does the donation status work?</span>
+                  <span>+</span>
+                </button>
+                <div class="faq-answer">
+                  New listings start as <strong>Available</strong>. When an NGO clicks Request Food, the status changes to <strong>Requested</strong>. Once handed over, it is marked <strong>Donated</strong>.
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-question">
+                  <span>Is there any fee for NGOs or Donors?</span>
+                  <span>+</span>
+                </button>
+                <div class="faq-answer">
+                  No. NourishBridge is completely free for food donors and registered non-profit relief organizations.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Contact Form -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Send Us a Message</h2>
+            <span class="badge badge-available">Fast Response</span>
+          </div>
+
+          <form id="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">Your Name <span class="req">*</span></label>
+                <input type="text" id="contact-name" class="form-control" placeholder="Full name" required />
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email Address <span class="req">*</span></label>
+                <input type="email" id="contact-email" class="form-control" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-role">Organization Type</label>
+                <select id="contact-role" class="form-control">
+                  <option value="Hotel / Restaurant">Hotel / Restaurant</option>
+                  <option value="Hostel / Campus">Hostel / Campus</option>
+                  <option value="Individual Donor">Individual Donor</option>
+                  <option value="NGO / Shelter">NGO / Shelter</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contact-subject">Subject <span class="req">*</span></label>
+                <input type="text" id="contact-subject" class="form-control" placeholder="e.g. Bulk event food pickup" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message <span class="req">*</span></label>
+              <textarea id="contact-message" class="form-control" placeholder="Tell us how we can help..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+              Send Message
+            </button>
+          </form>
+
+          <div id="recent-messages-wrap" class="message-log"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

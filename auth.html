@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login &amp; Register — NourishBridge</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-navbar"></header>
+
+  <main class="auth-wrapper">
+    <div class="container">
+      <div class="auth-card">
+        <!-- Left Brand & Demo Panel -->
+        <aside class="auth-side">
+          <div>
+            <span class="eyebrow" style="background: rgba(255,255,255,0.18); color: #fff;">Donor &amp; NGO Access</span>
+            <h2>Welcome to NourishBridge</h2>
+            <p>
+              Sign in as a food donor (hotel, restaurant, hostel, individual) to post surplus food, or as an NGO to browse and request pickups.
+            </p>
+          </div>
+
+          <img src="assets/images/about-community.jpg" alt="Volunteers preparing surplus food boxes" />
+
+          <div class="demo-box">
+            <h4>Quick 1-Click Demo Login</h4>
+            <div class="demo-buttons">
+              <button type="button" class="demo-btn" data-demo-id="user-donor-1">
+                Grand Emerald Hotel
+                <span>Donor &bull; Hotel</span>
+              </button>
+              <button type="button" class="demo-btn" data-demo-id="user-donor-2">
+                Sunrise Hostel
+                <span>Donor &bull; Hostel</span>
+              </button>
+              <button type="button" class="demo-btn" data-demo-id="user-ngo-1">
+                HopeHands Foundation
+                <span>NGO &bull; Relief</span>
+              </button>
+              <button type="button" class="demo-btn" data-demo-id="user-ngo-2">
+                GreenBite Relief
+                <span>NGO &bull; Food Rescue</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Form Pane -->
+        <section class="auth-form-pane">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" id="tab-login-btn" role="tab" aria-selected="true">Login</button>
+            <button type="button" class="tab-btn" id="tab-register-btn" role="tab" aria-selected="false">Register</button>
+          </div>
+
+          <div id="auth-error-box" style="display:none; margin-bottom: 16px; padding: 11px 14px; border-radius: 8px; background: var(--red-50); color: var(--red-700); border: 1px solid var(--red-100); font-size: 0.9rem;"></div>
+
+          <!-- Login Form -->
+          <form id="login-form">
+            <h3 style="font-size: 1.4rem; margin-bottom: 6px; color: var(--slate-900);">Sign In to Your Account</h3>
+            <p class="text-muted" style="margin-bottom: 20px; font-size: 0.92rem;">
+              Enter your credentials or use any 1-click demo account on the left.
+            </p>
+
+            <div class="form-group">
+              <label for="login-email">Email Address <span class="req">*</span></label>
+              <input type="email" id="login-email" class="form-control" placeholder="e.g. donor@grandemerald.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password <span class="req">*</span></label>
+              <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required />
+              <p class="form-hint">Demo password for all preset accounts: <code>password123</code></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 8px;">
+              Sign In &amp; Open Dashboard
+            </button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="register-form" style="display: none;">
+            <h3 style="font-size: 1.4rem; margin-bottom: 6px; color: var(--slate-900);">Create a Free Account</h3>
+            <p class="text-muted" style="margin-bottom: 18px; font-size: 0.92rem;">
+              Choose your role to get started with surplus food rescue.
+            </p>
+
+            <label>I am registering as <span class="req">*</span></label>
+            <div class="role-selector" id="role-selector">
+              <button type="button" class="role-option selected" data-role="donor">
+                <strong>Food Donor</strong>
+                <span>Hotel, Restaurant, Hostel, Individual</span>
+              </button>
+              <button type="button" class="role-option" data-role="ngo">
+                <strong>NGO / Shelter</strong>
+                <span>Collect &amp; distribute donated food</span>
+              </button>
+            </div>
+            <input type="hidden" id="reg-role" value="donor" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-name" id="reg-name-label">Organization / Full Name <span class="req">*</span></label>
+                <input type="text" id="reg-name" class="form-control" placeholder="e.g. Green Garden Hotel" required />
+              </div>
+
+              <div class="form-group">
+                <label for="reg-type" id="reg-type-label">Donor Type <span class="req">*</span></label>
+                <select id="reg-type" class="form-control">
+                  <option value="Hotel">Hotel</option>
+                  <option value="Restaurant">Restaurant</option>
+                  <option value="Hostel">Hostel</option>
+                  <option value="Individual">Individual</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-email">Email Address <span class="req">*</span></label>
+                <input type="email" id="reg-email" class="form-control" placeholder="you@organization.org" required />
+              </div>
+              <div class="form-group">
+                <label for="reg-phone">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="reg-phone" class="form-control" placeholder="+1 (555) 123-4567" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-location">Pickup / Operating Address <span class="req">*</span></label>
+              <input type="text" id="reg-location" class="form-control" placeholder="Street address, area, city" required />
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password">Create Password <span class="req">*</span></label>
+              <input type="password" id="reg-password" class="form-control" minlength="6" placeholder="Minimum 6 characters" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 6px;">
+              Register &amp; Continue
+            </button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

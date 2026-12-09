@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGO Dashboard — NourishBridge</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-navbar"></header>
+
+  <section class="page-banner">
+    <div class="container banner-flex">
+      <div>
+        <span class="eyebrow" style="background: rgba(255,255,255,0.18); color: #fff;">NGO &amp; Shelter Portal</span>
+        <h1>NGO Food Rescue Dashboard</h1>
+        <p>Browse real-time surplus food donations, click <strong>Request Food</strong> to reserve a batch, and track pickup status.</p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="donor-dashboard.html" class="btn btn-outline" style="border-color: rgba(255,255,255,0.5); color: #fff;">Donor Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="section-sm section-soft">
+    <div class="container">
+      <!-- NGO Context Bar -->
+      <div class="context-bar" id="ngo-context-bar"></div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Available Donations</div>
+            <div class="kpi-value text-green" id="ngo-kpi-available">0</div>
+          </div>
+          <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <path d="m16.5 9.4-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Available Servings</div>
+            <div class="kpi-value" id="ngo-kpi-servings">0</div>
+          </div>
+          <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/>
+              <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Requested Pickups</div>
+            <div class="kpi-value" style="color: var(--amber-600);" id="ngo-kpi-requested">0</div>
+          </div>
+          <div class="kpi-icon" style="background: var(--amber-50); color: var(--amber-600);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Completed (Donated)</div>
+            <div class="kpi-value" style="color: var(--teal-700);" id="ngo-kpi-donated">0</div>
+          </div>
+          <div class="kpi-icon" style="background: var(--teal-50); color: var(--teal-700);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Panel -->
+      <section class="panel" style="margin-bottom: 24px;">
+        <div class="toolbar" style="margin-bottom: 14px;">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="ngo-search" class="form-control" placeholder="Search by food name, hotel/restaurant, or pickup location..." />
+          </div>
+
+          <select id="ngo-category-filter" class="form-control" style="flex: 0 1 200px;">
+            <option value="All">All Categories</option>
+            <option value="Cooked Meals">Cooked Meals</option>
+            <option value="Bakery &amp; Bread">Bakery &amp; Bread</option>
+            <option value="Fruits &amp; Vegetables">Fruits &amp; Vegetables</option>
+            <option value="Packaged Food">Packaged Food</option>
+            <option value="Dairy &amp; Beverages">Dairy &amp; Beverages</option>
+          </select>
+
+          <select id="ngo-dietary-filter" class="form-control" style="flex: 0 1 170px;">
+            <option value="All">All Dietary</option>
+            <option value="Vegetarian">Vegetarian</option>
+            <option value="Vegan">Vegan</option>
+            <option value="Non-Vegetarian">Non-Vegetarian</option>
+            <option value="Mixed">Mixed</option>
+          </select>
+
+          <select id="ngo-sort" class="form-control" style="flex: 0 1 190px;">
+            <option value="expiry">Sort: Soonest Expiry</option>
+            <option value="newest">Sort: Newest Listed</option>
+            <option value="quantity">Sort: Highest Servings</option>
+          </select>
+        </div>
+
+        <div class="status-pills" id="ngo-status-filters" style="margin-bottom: 0;">
+          <button type="button" class="filter-pill active" data-status="All">All Statuses</button>
+          <button type="button" class="filter-pill" data-status="Available">Available</button>
+          <button type="button" class="filter-pill" data-status="Requested">Requested</button>
+          <button type="button" class="filter-pill" data-status="Donated">Donated</button>
+        </div>
+      </section>
+
+      <!-- Donations Grid -->
+      <section class="grid-3" id="ngo-donations-grid"></section>
+    </div>
+  </main>
+
+  <!-- Request Food Modal -->
+  <div class="modal-backdrop" id="request-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="request-modal-title">
+      <div class="modal-header">
+        <h3 id="request-modal-title">Request Food Pickup</h3>
+        <button type="button" class="modal-close" id="close-request-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="request-food-form">
+        <input type="hidden" id="req-donation-id" />
+        <div id="req-food-summary" style="background: var(--green-50); border: 1px solid var(--green-200); padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; font-size: 0.9rem;"></div>
+
+        <div class="form-group">
+          <label for="req-ngo-name">NGO / Organization Name <span class="req">*</span></label>
+          <input type="text" id="req-ngo-name" class="form-control" placeholder="e.g. HopeHands Foundation" required />
+        </div>
+
+        <div class="form-group">
+          <label for="req-pickup-eta">Estimated Pickup Arrival <span class="req">*</span></label>
+          <select id="req-pickup-eta" class="form-control">
+            <option value="Within 30 mins">Within 30 minutes</option>
+            <option value="Within 1 hour" selected>Within 1 hour</option>
+            <option value="Within 2 hours">Within 2 hours</option>
+            <option value="Same evening">Same evening</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="req-ngo-note">Pickup Note / Volunteer Contact</label>
+          <textarea id="req-ngo-note" class="form-control" placeholder="e.g. Volunteer Alex arriving in insulated van #3..."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-outline" id="cancel-request-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Request Food</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ngo.js"></script>
+</body>
+</html>

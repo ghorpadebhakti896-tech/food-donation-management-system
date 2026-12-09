@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NourishBridge — Food Donation Management System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header id="site-navbar"></header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Zero Waste &bull; Community Food Rescue</span>
+          <h1 class="hero-title">
+            Turn Surplus Food Into <span>Hope &amp; Nourishment</span>
+          </h1>
+          <p class="hero-text">
+            NourishBridge connects hotels, restaurants, hostels, and everyday individuals with verified NGOs to rescue fresh surplus food before it goes to waste.
+          </p>
+          <div class="hero-cta">
+            <a href="donor-dashboard.html" class="btn btn-primary btn-lg">Donate Surplus Food</a>
+            <a href="ngo-dashboard.html" class="btn btn-secondary btn-lg">NGO Food Dashboard</a>
+            <a href="auth.html" class="btn btn-outline btn-lg">Login / Register</a>
+          </div>
+          <div class="hero-metrics" id="home-hero-metrics">
+            <div class="metric-item">
+              <strong id="stat-servings">0+</strong>
+              <span>Meals &amp; Servings Tracked</span>
+            </div>
+            <div class="metric-item">
+              <strong id="stat-available">0</strong>
+              <span>Available Donations Now</span>
+            </div>
+            <div class="metric-item">
+              <strong id="stat-donated">0</strong>
+              <span>Completed Handovers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img src="assets/images/hero-community.jpg" alt="Volunteers packing fresh nutritious surplus food in a bright community kitchen" />
+            <div class="hero-floating-card">
+              <div class="floating-badge">
+                <div class="floating-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Live Status Tracking</strong>
+                  <span>Available &rarr; Requested &rarr; Donated</span>
+                </div>
+              </div>
+              <span class="badge badge-available"><span class="badge-dot"></span>Live Sync</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who Uses NourishBridge -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Built For Every Food Partner</span>
+          <h2 class="section-title">Empowering Donors &amp; Relief Organizations</h2>
+          <p class="section-subtitle">
+            Whether you manage a large banquet kitchen or a neighborhood hostel mess, sharing extra food takes less than 60 seconds.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card card-hover">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
+                <path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/>
+              </svg>
+            </div>
+            <h3>Hotels &amp; Banquets</h3>
+            <p>Safely channel untouched event buffet trays and breakfast spreads to nearby shelters before expiry.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/>
+                <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+              </svg>
+            </div>
+            <h3>Restaurants &amp; Bakeries</h3>
+            <p>Post end-of-day fresh meals, baked loaves, and surplus prep ingredients for instant NGO pickup.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/>
+                <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>
+              </svg>
+            </div>
+            <h3>Hostels &amp; Individuals</h3>
+            <p>Campus mess halls and households can list extra cooked meals or packaged groceries in seconds.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3>NGOs &amp; Shelters</h3>
+            <p>Browse live donations by location and expiry time, request food with one click, and coordinate pickup.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-mint">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Simple 4-Step Workflow</span>
+          <h2 class="section-title">From Kitchen Surplus to Community Table</h2>
+          <p class="section-subtitle">
+            Clear visibility across every donation stage: <strong>Available</strong>, <strong>Requested</strong>, and <strong>Donated</strong>.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card step-card">
+            <span class="step-number">1</span>
+            <h3>Create Your Account</h3>
+            <p>Register as a Food Donor (Hotel, Restaurant, Hostel, Individual) or a verified NGO partner.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-number">2</span>
+            <h3>List Surplus Food</h3>
+            <p>Enter food name, quantity, pickup location, and expiry time on the Donor Dashboard.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-number">3</span>
+            <h3>NGO Requests Pickup</h3>
+            <p>NGOs view live listings and click <strong>Request Food</strong>, updating status to <strong>Requested</strong>.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-number">4</span>
+            <h3>Complete Handover</h3>
+            <p>Once collected and served, confirm handover to mark the donation as <strong>Donated</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Available Food Preview -->
+    <section class="section">
+      <div class="container">
+        <div class="panel-header" style="margin-bottom: 28px;">
+          <div>
+            <span class="eyebrow">Real-Time Rescue Feed</span>
+            <h2 class="section-title" style="margin-bottom: 4px;">Available Food Donations Right Now</h2>
+            <p class="text-muted">Live donations saved in your browser's localStorage — ready for NGO pickup.</p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="donor-dashboard.html" class="btn btn-outline">+ Add Donation</a>
+            <a href="ngo-dashboard.html" class="btn btn-primary">View All in NGO Dashboard</a>
+          </div>
+        </div>
+
+        <div class="grid-3" id="home-featured-donations"></div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section-sm" style="padding-bottom: 72px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to Rescue Your First Meal Batch?</h2>
+            <p>Join local hotels, student hostels, restaurants, and relief NGOs making zero food waste a daily habit.</p>
+          </div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="auth.html?tab=register" class="btn btn-white btn-lg">Get Started Free</a>
+            <a href="contact.html" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.45); color: #fff;">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
